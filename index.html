@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foto MDC | Ministério de Fotografia</title>
+  <meta name="theme-color" content="#0b0b0d" />
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --bg-soft: #14100f;
+      --card: #211613;
+      --card-2: #2a1d18;
+      --card-3: #35221b;
+      --line: rgba(255, 255, 255, 0.10);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --text: #fff8f1;
+      --muted: #bca99d;
+      --muted-2: #8f7d73;
+      --orange: #ff6438;
+      --orange-2: #ff8a5f;
+      --gold: #d9a646;
+      --blue: #5bc0eb;
+      --green: #36d399;
+      --yellow: #f5c542;
+      --red: #ff5e57;
+      --purple: #a78bfa;
+      --shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --radius-xs: 10px;
+      --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      background:
+        radial-gradient(circle at top left, rgba(255,100,56,0.15), transparent 32rem),
+        radial-gradient(circle at bottom right, rgba(217,166,70,0.10), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+
+    .phone-shell {
+      width: min(100%, 460px);
+      min-height: 100vh;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #090909 0%, #130d0b 100%);
+      border-left: 1px solid rgba(255,255,255,0.06);
+      border-right: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .screen {
+      min-height: 100vh;
+      padding: 18px 18px 96px;
+      display: none;
+      animation: fadeIn .22s ease;
+    }
+    .screen.active { display: block; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      min-height: 42px;
+    }
+
+    .brand, .mini-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      color: var(--orange);
+      letter-spacing: -0.03em;
+    }
+    .logo-dot {
+      width: 30px; height: 30px;
+      border-radius: 999px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, rgba(255,100,56,.24), rgba(217,166,70,.18));
+      border: 1px solid rgba(255,100,56,.35);
+      color: var(--orange-2);
+      font-size: 15px;
+    }
+
+    .icon-btn {
+      border: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      transition: .2s;
+    }
+    .icon-btn:hover { background: rgba(255,100,56,.16); }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-size: 29px; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 8px; }
+    h2 { font-size: 22px; letter-spacing: -0.03em; margin-bottom: 8px; }
+    h3 { font-size: 16px; margin-bottom: 6px; }
+    p { color: var(--muted); line-height: 1.5; }
+
+    .muted { color: var(--muted); }
+    .small { font-size: 12px; }
+    .section-title {
+      margin: 20px 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-title h2 { font-size: 18px; margin: 0; }
+    .section-title a, .section-title button {
+      border: 0;
+      background: transparent;
+      color: var(--orange-2);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 0;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.025)), var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 8px 26px rgba(0,0,0,.22);
+    }
+    .card + .card { margin-top: 12px; }
+    .card.highlight {
+      background: linear-gradient(135deg, rgba(255,100,56,.18), rgba(217,166,70,.08)), var(--card-2);
+      border-color: rgba(255,100,56,.28);
+    }
+    .card.gold {
+      background: linear-gradient(135deg, rgba(217,166,70,.18), rgba(255,100,56,.07)), var(--card-2);
+      border-color: rgba(217,166,70,.28);
+    }
+
+    .row { display: flex; align-items: center; gap: 10px; }
+    .between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 7px 10px;
+      background: rgba(255,255,255,.07);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.08);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .chip.orange { background: rgba(255,100,56,.18); color: #ffd7ca; border-color: rgba(255,100,56,.35); }
+    .chip.green { background: rgba(54,211,153,.14); color: #c9ffe9; border-color: rgba(54,211,153,.35); }
+    .chip.yellow { background: rgba(245,197,66,.14); color: #ffe9a6; border-color: rgba(245,197,66,.35); }
+    .chip.blue { background: rgba(91,192,235,.14); color: #d6f5ff; border-color: rgba(91,192,235,.35); }
+    .chip.gold { background: rgba(217,166,70,.16); color: #ffe6a4; border-color: rgba(217,166,70,.35); }
+    .chip.purple { background: rgba(167,139,250,.15); color: #e8ddff; border-color: rgba(167,139,250,.35); }
+    .chip.gray { color: #b4a49b; }
+
+    .btn {
+      border: 0;
+      min-height: 48px;
+      border-radius: 15px;
+      padding: 12px 15px;
+      font-weight: 900;
+      color: #32110a;
+      background: linear-gradient(135deg, var(--orange), var(--orange-2));
+      box-shadow: 0 10px 26px rgba(255,100,56,.28);
+      transition: .2s;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.04); }
+    .btn.secondary {
+      color: var(--text);
+      background: rgba(255,255,255,.07);
+      box-shadow: none;
+      border: 1px solid rgba(255,255,255,.10);
+    }
+    .btn.ghost {
+      color: var(--orange-2);
+      background: transparent;
+      box-shadow: none;
+      border: 1px solid rgba(255,100,56,.20);
+    }
+    .btn.block { width: 100%; }
+    .btn.small { min-height: 38px; padding: 9px 11px; border-radius: 12px; font-size: 12px; }
+
+    .field { margin-bottom: 13px; }
+    .field label {
+      display: block;
+      margin: 0 0 7px;
+      color: #e8d9d0;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .input, textarea, select {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.16);
+      color: var(--text);
+      border-radius: 14px;
+      min-height: 48px;
+      padding: 12px 13px;
+      outline: none;
+      transition: .2s;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    .input:focus, textarea:focus, select:focus { border-color: rgba(255,100,56,.70); box-shadow: 0 0 0 3px rgba(255,100,56,.12); }
+
+    .progress-wrap { margin: 4px 0 22px; }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: .02em;
+    }
+    .progress-bar {
+      height: 5px;
+      background: rgba(255,255,255,.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--orange), var(--orange-2));
+      border-radius: 999px;
+      width: 20%;
+      transition: width .25s ease;
+    }
+
+    .option-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .option {
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.045);
+      color: var(--text);
+      border-radius: 15px;
+      min-height: 58px;
+      padding: 12px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 850;
+      transition: .2s;
+    }
+    .option span:first-child { opacity: .78; }
+    .option.active {
+      background: rgba(255,100,56,.58);
+      border-color: rgba(255,138,95,.95);
+      box-shadow: 0 10px 24px rgba(255,100,56,.15);
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 900;
+      transition: .2s;
+    }
+    .pill.active {
+      background: rgba(255,100,56,.55);
+      border-color: rgba(255,138,95,.95);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(100%, 460px);
+      padding: 10px 12px 12px;
+      background: rgba(8,8,9,.88);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(255,255,255,.08);
+      display: none;
+      z-index: 20;
+    }
+    .bottom-nav.active { display: block; }
+    .nav-inner {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+    .nav-item {
+      background: transparent;
+      border: 0;
+      color: var(--muted-2);
+      display: grid;
+      place-items: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 8px 4px;
+      border-radius: 13px;
+    }
+    .nav-item strong { font-size: 18px; line-height: 1; }
+    .nav-item.active { color: var(--orange); background: rgba(255,100,56,.10); }
+
+    .login-hero {
+      min-height: calc(100vh - 36px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+    .hero-mark {
+      width: 92px; height: 92px;
+      border-radius: 28px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, rgba(255,100,56,.30), rgba(217,166,70,.18));
+      border: 1px solid rgba(255,100,56,.30);
+      box-shadow: var(--shadow);
+      font-size: 40px;
+      margin-bottom: 6px;
+    }
+    .banner-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+    .banner-icon { width: 44px; height: 44px; border-radius: 15px; display:grid; place-items:center; background: rgba(255,100,56,.14); color: var(--orange-2); font-size: 20px; }
+
+    .avatar {
+      width: 40px; height: 40px; border-radius: 999px; object-fit: cover;
+      background: linear-gradient(135deg, var(--orange), var(--gold));
+      display: grid; place-items: center;
+      color: #26100a;
+      font-weight: 1000;
+    }
+    .profile-avatar {
+      width: 116px; height: 116px;
+      border-radius: 999px;
+      margin: 6px auto 12px;
+      display:grid; place-items:center;
+      background: linear-gradient(135deg, rgba(255,100,56,.25), rgba(91,192,235,.18));
+      border: 3px solid rgba(255,100,56,.65);
+      font-size: 58px;
+      box-shadow: 0 12px 36px rgba(0,0,0,.28);
+      position: relative;
+    }
+    .profile-avatar .chip { position: absolute; right: -8px; bottom: 8px; }
+
+    .metric-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+    .metric {
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .metric .num { font-size: 25px; font-weight: 1000; color: var(--orange-2); letter-spacing: -0.04em; }
+    .metric .label { font-size: 11px; color: var(--muted); font-weight: 850; text-transform: uppercase; letter-spacing: .04em; }
+
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 7px;
+    }
+    .cal-head {
+      color: var(--muted-2);
+      text-align:center;
+      font-size: 11px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .day {
+      min-height: 48px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.07);
+      padding: 6px;
+      text-align: left;
+      color: var(--text);
+      position: relative;
+      transition: .2s;
+    }
+    .day:hover, .day.active { border-color: rgba(255,100,56,.55); background: rgba(255,100,56,.12); }
+    .day .n { font-size: 12px; font-weight: 900; }
+    .dots { display: flex; gap: 3px; position: absolute; left: 6px; bottom: 6px; }
+    .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--blue); }
+    .dot.green { background: var(--green); }
+    .dot.gold { background: var(--gold); }
+    .dot.yellow { background: var(--yellow); }
+    .dot.purple { background: var(--purple); }
+
+    .slot {
+      display:flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      padding: 12px;
+      border-radius: 15px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.08);
+      margin-top: 9px;
+    }
+    .slot.locked { opacity: .85; background: rgba(255,255,255,.035); }
+
+    .notice { display: grid; gap: 8px; }
+    .notice .date { font-size: 11px; color: var(--muted-2); font-weight: 900; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.62);
+      z-index: 50;
+      display:none;
+      place-items: end center;
+      padding: 18px;
+    }
+    .modal-backdrop.active { display: grid; }
+    .modal {
+      width: min(100%, 424px);
+      background: #16100e;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+      animation: modalUp .22s ease;
+    }
+    @keyframes modalUp { from { transform: translateY(18px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .hide { display: none !important; }
+
+    @media (min-width: 860px) {
+      body { display: grid; place-items: start center; padding: 24px; }
+      .phone-shell { min-height: 900px; border-radius: 34px; border: 1px solid rgba(255,255,255,.10); box-shadow: var(--shadow); overflow: hidden; }
+      .screen { min-height: 900px; }
+      .bottom-nav { border-radius: 0 0 34px 34px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="phone-shell" id="app">
+    <!-- LOGIN -->
+    <section class="screen active" id="screen-login">
+      <div class="login-hero">
+        <div class="hero-mark">📷</div>
+        <div>
+          <div class="brand" style="font-size: 22px; margin-bottom: 10px;">FotoMDC</div>
+          <h1>Paz de Cristo!</h1>
+          <p>Que alegria caminhar juntos no Ministério de Fotografia. Organize sua escala, acompanhe os cultos e sirva com excelência.</p>
+        </div>
+
+        <div class="card">
+          <div class="field">
+            <label>Seu nome</label>
+            <input class="input" id="loginName" placeholder="Ex: Gabriel, Maria, João" value="Gabriel" />
+          </div>
+          <button class="btn block" onclick="login()">Entrar</button>
+        </div>
+
+        <a class="banner-link" id="instagramLink" href="#" target="_blank" rel="noopener">
+          <div class="banner-icon">📸</div>
+          <div>
+            <strong>Mais de Cristo Oficial</strong>
+            <p class="small" style="margin:4px 0 0;">Acompanhe cultos, mensagens e conteúdos da igreja.</p>
+          </div>
+        </a>
+        <a class="banner-link" id="whatsappLink" href="#" target="_blank" rel="noopener">
+          <div class="banner-icon">💬</div>
+          <div>
+            <strong>Grupo Fotografia MDC</strong>
+            <p class="small" style="margin:4px 0 0;">Entre no grupo do WhatsApp do ministério.</p>
+          </div>
+        </a>
+
+        <p class="small" style="text-align:center; margin-top: 8px; color: var(--muted-2);">Servindo ao Reino com imagens, excelência e amor.</p>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section class="screen" id="screen-dashboard">
+      <div class="topbar">
+        <div class="mini-brand"><span class="logo-dot">📷</span> FotoMDC</div>
+        <button class="icon-btn" onclick="showScreen('profile')">👤</button>
+      </div>
+
+      <h1 id="greeting">Paz de Cristo!</h1>
+      <p>Que alegria servir ao Reino com imagens.</p>
+
+      <div class="card highlight">
+        <div class="between">
+          <div>
+            <h2>Minha próxima escala</h2>
+            <p class="small">Domingo, 09h · Culto da manhã</p>
+          </div>
+          <span class="chip yellow">Pendente</span>
+        </div>
+        <div class="row" style="margin-top: 12px; flex-wrap: wrap;">
+          <span class="chip orange">Função: Fotógrafo</span>
+          <span class="chip blue">Sede MDC</span>
+        </div>
+        <div class="grid-2" style="margin-top: 14px;">
+          <button class="btn secondary" onclick="showScreen('schedule')">Ver detalhes</button>
+          <button class="btn" onclick="confirmPresence()">Confirmar presença</button>
+        </div>
+      </div>
+
+      <div class="card gold">
+        <div class="between">
+          <div>
+            <h2>Encontro Mensal da Comunhão</h2>
+            <p class="small">Um tempo para crescermos juntos em unidade, propósito e serviço.</p>
+          </div>
+          <span style="font-size: 28px;">🤝</span>
+        </div>
+        <div class="row" style="margin-top: 12px; flex-wrap: wrap;">
+          <span class="chip gold">Sábado, 20h</span>
+          <span class="chip">Sala de treinamento</span>
+        </div>
+        <div class="grid-2" style="margin-top: 14px;">
+          <button class="btn secondary" onclick="openModal('Encontro Mensal da Comunhão', 'Esse encontro é um tempo para caminharmos juntos, fortalecermos a unidade do ministério, compartilharmos experiências, orarmos e alinharmos nosso serviço na casa de Deus.')">Ver detalhes</button>
+          <button class="btn">Confirmar presença</button>
+        </div>
+      </div>
+
+      <div class="section-title"><h2>Calendário do mês</h2><button onclick="showScreen('schedule')">Ver completo</button></div>
+      <div class="card">
+        <div class="between" style="margin-bottom: 12px;">
+          <strong>Julho 2026</strong>
+          <span class="chip blue">Cultos e encontros</span>
+        </div>
+        <div class="calendar" id="miniCalendar"></div>
+      </div>
+
+      <div class="section-title"><h2>Notícias e recados</h2><button onclick="showScreen('notices')">Ver todos</button></div>
+      <div id="dashboardNotices"></div>
+
+      <div class="section-title"><h2>Treinamentos</h2><button onclick="showScreen('training')">Ver todos</button></div>
+      <div id="dashboardTrainings"></div>
+
+      <div class="section-title"><h2>Painel do ministério</h2></div>
+      <div class="metric-grid">
+        <div class="metric"><div class="num">18</div><div class="label">Membros ativos</div></div>
+        <div class="metric"><div class="num">22</div><div class="label">Cultos no mês</div></div>
+        <div class="metric"><div class="num">14</div><div class="label">Escalas preenchidas</div></div>
+        <div class="metric"><div class="num">8</div><div class="label">Escalas pendentes</div></div>
+        <div class="metric"><div class="num">3</div><div class="label">Cultos sem fotógrafo</div></div>
+        <div class="metric"><div class="num">5</div><div class="label">Edições pendentes</div></div>
+      </div>
+    </section>
+
+    <!-- SCHEDULE -->
+    <section class="screen" id="screen-schedule">
+      <div class="topbar">
+        <div class="mini-brand"><span class="logo-dot">📅</span> Escala</div>
+        <button class="icon-btn" onclick="openModal('Nova data', 'Aqui o admin cria cultos, encontros, treinamentos e eventos especiais do mês.')">＋</button>
+      </div>
+      <h1>Escala</h1>
+      <p>Escolha as datas em que você pode servir como fotógrafo, editor ou apoio.</p>
+
+      <div class="card">
+        <div class="between" style="margin-bottom: 14px;">
+          <button class="icon-btn" onclick="changeMonth(-1)">‹</button>
+          <div style="text-align:center;">
+            <strong id="calendarTitle">Julho 2026</strong>
+            <div class="small muted">Calendário do ministério</div>
+          </div>
+          <button class="icon-btn" onclick="changeMonth(1)">›</button>
+        </div>
+        <div class="calendar" id="fullCalendar"></div>
+        <div class="row" style="margin-top: 14px; flex-wrap: wrap;">
+          <span class="chip blue">Culto</span>
+          <span class="chip gold">Comunhão</span>
+          <span class="chip purple">Evento</span>
+          <span class="chip yellow">Pendente</span>
+        </div>
+      </div>
+
+      <div class="section-title"><h2 id="selectedDateTitle">Datas disponíveis</h2></div>
+      <div id="selectedEvents"></div>
+
+      <div class="section-title"><h2>Minhas datas</h2></div>
+      <div id="myDates"></div>
+    </section>
+
+    <!-- NOTICES -->
+    <section class="screen" id="screen-notices">
+      <div class="topbar">
+        <div class="mini-brand"><span class="logo-dot">📢</span> Recados</div>
+        <button class="icon-btn" onclick="openModal('Publicar recado', 'Aqui o admin publica notícias, recados, orientações e avisos importantes do ministério.')">＋</button>
+      </div>
+      <h1>Notícias e recados</h1>
+      <p>Orientações importantes para caminharmos com unidade e organização.</p>
+      <div id="noticesList"></div>
+    </section>
+
+    <!-- TRAINING -->
+    <section class="screen" id="screen-training">
+      <div class="topbar">
+        <div class="mini-brand"><span class="logo-dot">🎓</span> Treinamentos</div>
+        <button class="icon-btn" onclick="openModal('Criar treinamento', 'Aqui o admin agenda treinamentos técnicos, pessoais e espirituais para o ministério.')">＋</button>
+      </div>
+      <h1>Treinamentos</h1>
+      <p>Crescendo juntos em técnica, serviço e propósito.</p>
+      <div id="trainingList"></div>
+    </section>
+
+    <!-- MEMBERS -->
+    <section class="screen" id="screen-members">
+      <div class="topbar">
+        <div class="mini-brand"><span class="logo-dot">👥</span> Membros</div>
+        <button class="icon-btn" onclick="startRegistration()">＋</button>
+      </div>
+      <h1>Membros do Ministério</h1>
+      <p>Conheça quem serve, quem edita, quem fotografa e quem está em treinamento.</p>
+
+      <div class="grid-2">
+        <div class="metric"><div class="num">18</div><div class="label">Ativos</div></div>
+        <div class="metric"><div class="num">6</div><div class="label">Editores</div></div>
+        <div class="metric"><div class="num">9</div><div class="label">Fotógrafos</div></div>
+        <div class="metric"><div class="num">4</div><div class="label">Em treinamento</div></div>
+      </div>
+
+      <div class="section-title"><h2>Lista de membros</h2><button onclick="startRegistration()">Novo cadastro</button></div>
+      <div id="membersList"></div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="screen" id="screen-profile">
+      <div class="topbar">
+        <div class="mini-brand"><span class="logo-dot">👤</span> Meu Perfil</div>
+        <button class="icon-btn" onclick="showScreen('dashboard')">⌂</button>
+      </div>
+      <div class="profile-avatar">🙂<span class="chip orange">Ativo</span></div>
+      <div style="text-align:center; margin-bottom: 18px;">
+        <h1 style="margin-bottom:4px;" id="profileName">Gabriel Santos</h1>
+        <p>Fotógrafo Líder · Ministério de Mídia</p>
+      </div>
+      <div class="grid-2">
+        <button class="btn" onclick="startRegistration()">Editar perfil</button>
+        <button class="btn secondary" onclick="showScreen('schedule')">Ver minhas escalas</button>
+      </div>
+
+      <div class="card" style="margin-top: 14px;">
+        <h2>Competências</h2>
+        <div class="pill-row">
+          <span class="chip orange">Fotografia/Eventos</span>
+          <span class="chip blue">Edição Lightroom</span>
+          <span class="chip">Direção de arte</span>
+          <span class="chip purple">Retrato</span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Melhores dias para servir</h2>
+        <div class="pill-row">
+          <span class="chip orange">Domingo 09h</span>
+          <span class="chip orange">Domingo 19h30</span>
+          <span class="chip">Quarta 19h30</span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>O que deseja aprender</h2>
+        <div class="pill-row">
+          <span class="chip gold">Composição</span>
+          <span class="chip gold">Iluminação</span>
+          <span class="chip gold">Olhar ministerial</span>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top: 12px;">
+        <div class="metric"><div class="num">42</div><div class="label">Escalas</div></div>
+        <div class="metric"><div class="num">100%</div><div class="label">Presença</div></div>
+        <div class="metric"><div class="num">Líder</div><div class="label">Nível</div></div>
+      </div>
+    </section>
+
+    <!-- REGISTRATION -->
+    <section class="screen" id="screen-register">
+      <div class="topbar">
+        <div class="mini-brand"><span class="logo-dot">📷</span> FotoMDC</div>
+        <button class="icon-btn" onclick="showScreen('profile')">×</button>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span id="stepLabel">Etapa 1 de 5</span><span id="stepPct">20% concluído</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div id="registerContent"></div>
+
+      <div class="grid-2" id="registerActions" style="margin-top: 18px;">
+        <button class="btn secondary" id="backBtn" onclick="prevStep()">Voltar</button>
+        <button class="btn" id="nextBtn" onclick="nextStep()">Continuar</button>
+      </div>
+    </section>
+
+    <!-- MORE -->
+    <section class="screen" id="screen-more">
+      <div class="topbar">
+        <div class="mini-brand"><span class="logo-dot">⚙️</span> Mais</div>
+      </div>
+      <h1>Mais opções</h1>
+      <p>Configurações e áreas administrativas do ministério.</p>
+      <div class="card" onclick="showScreen('profile')"><div class="between"><strong>Meu perfil no ministério</strong><span>›</span></div></div>
+      <div class="card" onclick="showScreen('members')"><div class="between"><strong>Membros</strong><span>›</span></div></div>
+      <div class="card" onclick="openModal('Equipamentos', 'Controle de câmeras, lentes, cartões, baterias e computador de edição.')"><div class="between"><strong>Equipamentos</strong><span>›</span></div></div>
+      <div class="card" onclick="openModal('Entregas', 'Acompanhe seleção, edição, revisão e entrega das fotos para comunicação.')"><div class="between"><strong>Entregas</strong><span>›</span></div></div>
+      <div class="card" onclick="logout()"><div class="between"><strong>Sair</strong><span>↩</span></div></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" id="bottomNav">
+    <div class="nav-inner">
+      <button class="nav-item active" data-target="dashboard" onclick="showScreen('dashboard')"><strong>⌂</strong>Painel</button>
+      <button class="nav-item" data-target="schedule" onclick="showScreen('schedule')"><strong>▦</strong>Escala</button>
+      <button class="nav-item" data-target="notices" onclick="showScreen('notices')"><strong>!</strong>Recados</button>
+      <button class="nav-item" data-target="training" onclick="showScreen('training')"><strong>✦</strong>Treinos</button>
+      <button class="nav-item" data-target="more" onclick="showScreen('more')"><strong>☰</strong>Mais</button>
+    </div>
+  </nav>
+
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="between">
+        <h2 id="modalTitle">Título</h2>
+        <button class="icon-btn" onclick="closeModal()">×</button>
+      </div>
+      <p id="modalText">Texto</p>
+      <button class="btn block" onclick="closeModal()">Entendi</button>
+    </div>
+  </div>
+
+  <script>
+    // LINKS: substitua pelos links reais da igreja e do grupo
+    const INSTAGRAM_URL = '#';
+    const WHATSAPP_GROUP_URL = '#';
+
+    const state = {
+      userName: localStorage.getItem('fotoMdcUser') || 'Gabriel',
+      screen: 'login',
+      currentMonthOffset: 0,
+      selectedDate: null,
+      mySlots: JSON.parse(localStorage.getItem('fotoMdcSlots') || '[]'),
+      regStep: 1,
+      reg: {}
+    };
+
+    const notices = [
+      { title: 'Escala de julho aberta', date: '30/06', category: 'Escala', text: 'As datas do mês já estão disponíveis para você colocar seu nome.' },
+      { title: 'Encontro da comunhão', date: '05/07', category: 'Comunhão', text: 'Nosso encontro mensal será um tempo de oração, alinhamento e crescimento.' },
+      { title: 'Orientações para Santa Ceia', date: '07/07', category: 'Espiritual', text: 'Vamos servir com reverência, discrição e atenção aos momentos do culto.' }
+    ];
+
+    const trainings = [
+      { topic: 'Como fotografar culto com reverência', date: '09/07', time: '20h30', category: 'Fotografia e postura', format: 'Online' },
+      { topic: 'Fluxo de edição das fotos', date: '16/07', time: '20h30', category: 'Edição', format: 'Presencial' }
+    ];
+
+    const members = [
+      { name: 'Roni', role: 'Fotógrafo', status: 'Ativo', photo: 'Intermediário', edit: 'Iniciante', days: 'Domingo 09h' },
+      { name: 'Miguel', role: 'Fotógrafo e Editor', status: 'Ativo', photo: 'Avançado', edit: 'Intermediário', days: 'Quarta 19h30' },
+      { name: 'Renata', role: 'Editora', status: 'Ativo', photo: 'Iniciante', edit: 'Avançado', days: 'Domingo 17h' },
+      { name: 'Edu', role: 'Em treinamento', status: 'Em treinamento', photo: 'Iniciante', edit: 'Ainda não edita', days: 'Domingo 19h30' }
+    ];
+
+    const events = [
+      { id:'e1', day: 5, type:'Comunhão', name:'Encontro Mensal da Comunhão', time:'20h', location:'Sala de treinamento', color:'gold', slots:[{role:'Participante', n:1, name:null, status:'Disponível'}] },
+      { id:'e2', day: 5, type:'Culto', name:'Culto Domingo', time:'09h', location:'Sede MDC', color:'blue', slots:[{role:'Fotógrafo', n:1, name:null, status:'Disponível'}, {role:'Fotógrafo', n:2, name:'Roni', status:'Confirmado'}, {role:'Editor', n:1, name:null, status:'Disponível'}, {role:'Apoio', n:1, name:null, status:'Disponível'}] },
+      { id:'e3', day: 8, type:'Culto', name:'Culto Quarta', time:'19h30', location:'Sede MDC', color:'blue', slots:[{role:'Fotógrafo', n:1, name:null, status:'Disponível'}, {role:'Editor', n:1, name:'Renata', status:'Pendente'}] },
+      { id:'e4', day: 12, type:'Culto', name:'Culto Domingo', time:'19h30', location:'Sede MDC', color:'blue', slots:[{role:'Fotógrafo', n:1, name:null, status:'Disponível'}, {role:'Editor', n:1, name:null, status:'Disponível'}] },
+      { id:'e5', day: 18, type:'Treinamento', name:'Treinamento de composição', time:'14h', location:'Sede MDC', color:'purple', slots:[{role:'Participante', n:1, name:null, status:'Disponível'}] },
+      { id:'e6', day: 26, type:'Culto', name:'Culto Domingo', time:'17h', location:'Sede MDC', color:'blue', slots:[{role:'Fotógrafo', n:1, name:null, status:'Disponível'}, {role:'Fotógrafo', n:2, name:null, status:'Disponível'}, {role:'Editor', n:1, name:null, status:'Disponível'}] }
+    ];
+
+    document.getElementById('instagramLink').href = INSTAGRAM_URL;
+    document.getElementById('whatsappLink').href = WHATSAPP_GROUP_URL;
+
+    function login() {
+      const name = document.getElementById('loginName').value.trim() || 'Irmão';
+      state.userName = name;
+      localStorage.setItem('fotoMdcUser', name);
+      showScreen('dashboard');
+    }
+
+    function logout() {
+      localStorage.removeItem('fotoMdcUser');
+      showScreen('login');
+    }
+
+    function showScreen(name) {
+      state.screen = name;
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(`screen-${name}`).classList.add('active');
+      const nav = document.getElementById('bottomNav');
+      nav.classList.toggle('active', name !== 'login' && name !== 'register');
+      document.querySelectorAll('.nav-item').forEach(item => item.classList.toggle('active', item.dataset.target === name));
+      render();
+      window.scrollTo(0,0);
+    }
+
+    function render() {
+      document.getElementById('greeting').textContent = `Paz de Cristo, ${state.userName}`;
+      document.getElementById('profileName').textContent = `${state.userName} Santos`;
+      renderCalendars();
+      renderNotices();
+      renderTrainings();
+      renderMembers();
+      renderScheduleEvents();
+      if (state.screen === 'register') renderRegister();
+    }
+
+    function renderNotices() {
+      const card = n => `<div class="card notice"><div class="between"><strong>${n.title}</strong><span class="chip orange">${n.category}</span></div><div class="date">${n.date}</div><p class="small">${n.text}</p></div>`;
+      document.getElementById('dashboardNotices').innerHTML = notices.slice(0,2).map(card).join('');
+      document.getElementById('noticesList').innerHTML = notices.map(card).join('');
+    }
+
+    function renderTrainings() {
+      const card = t => `<div class="card"><div class="between"><div><strong>${t.topic}</strong><p class="small" style="margin: 5px 0 0;">${t.date} · ${t.time} · ${t.format}</p></div><span class="chip gold">${t.category}</span></div><button class="btn secondary block" style="margin-top:12px;" onclick="openModal('${t.topic}', 'Treinamento ${t.format} em ${t.date} às ${t.time}. Vamos crescer juntos em técnica, serviço e propósito.')">Ver treinamento</button></div>`;
+      document.getElementById('dashboardTrainings').innerHTML = trainings.slice(0,1).map(card).join('');
+      document.getElementById('trainingList').innerHTML = trainings.map(card).join('');
+    }
+
+    function renderMembers() {
+      const html = members.map(m => `<div class="card"><div class="between"><div class="row"><div class="avatar">${m.name[0]}</div><div><strong>${m.name}</strong><p class="small" style="margin: 3px 0 0;">${m.role}</p></div></div><span class="chip ${m.status === 'Ativo' ? 'green' : 'yellow'}">${m.status}</span></div><div class="pill-row" style="margin-top: 12px;"><span class="chip orange">Foto: ${m.photo}</span><span class="chip blue">Edição: ${m.edit}</span><span class="chip">${m.days}</span></div><button class="btn secondary block" style="margin-top:12px;" onclick="openModal('${m.name}', 'Função: ${m.role}. Nível fotografia: ${m.photo}. Nível edição: ${m.edit}. Melhor dia para servir: ${m.days}.')">Ver perfil</button></div>`).join('');
+      document.getElementById('membersList').innerHTML = html;
+    }
+
+    function renderCalendars() {
+      const now = new Date(2026, 6 + state.currentMonthOffset, 1);
+      const monthName = now.toLocaleDateString('pt-BR', { month:'long', year:'numeric' });
+      const title = monthName.charAt(0).toUpperCase() + monthName.slice(1);
+      document.getElementById('calendarTitle').textContent = title;
+      const build = (mini=false) => {
+        const weekdays = ['D','S','T','Q','Q','S','S'];
+        let html = weekdays.map(d => `<div class="cal-head">${d}</div>`).join('');
+        const days = mini ? 21 : 31;
+        for (let i=1; i<=days; i++) {
+          const evs = events.filter(e => e.day === i);
+          const dots = evs.map(e => `<span class="dot ${e.color === 'gold' ? 'gold' : e.color === 'purple' ? 'purple' : ''}"></span>`).join('');
+          html += `<button class="day ${state.selectedDate === i ? 'active':''}" onclick="selectDate(${i})"><span class="n">${i}</span><div class="dots">${dots}</div></button>`;
+        }
+        return html;
+      };
+      document.getElementById('miniCalendar').innerHTML = build(true);
+      document.getElementById('fullCalendar').innerHTML = build(false);
+    }
+
+    function changeMonth(offset) { state.currentMonthOffset += offset; renderCalendars(); }
+    function selectDate(day) { state.selectedDate = day; showScreen('schedule'); render(); }
+
+    function renderScheduleEvents() {
+      const day = state.selectedDate;
+      const selectedEvents = day ? events.filter(e => e.day === day) : events;
+      document.getElementById('selectedDateTitle').textContent = day ? `Dia ${day}` : 'Datas disponíveis';
+      document.getElementById('selectedEvents').innerHTML = selectedEvents.length ? selectedEvents.map(eventCard).join('') : `<div class="card"><p>Nenhuma data cadastrada para este dia.</p></div>`;
+      document.getElementById('myDates').innerHTML = state.mySlots.length ? state.mySlots.map(s => `<div class="card"><div class="between"><div><strong>${s.eventName}</strong><p class="small" style="margin:4px 0 0;">Dia ${s.day} · ${s.time} · ${s.role}</p></div><span class="chip yellow">Pendente</span></div></div>`).join('') : `<div class="card"><p>Você ainda não colocou seu nome em nenhuma data deste mês.</p></div>`;
+    }
+
+    function eventCard(e) {
+      const slots = e.slots.map((s, idx) => {
+        const filled = !!s.name;
+        const myFilled = state.mySlots.find(ms => ms.eventId === e.id && ms.slotIndex === idx);
+        const name = filled ? s.name : (myFilled ? state.userName : null);
+        const locked = filled || myFilled;
+        return `<div class="slot ${locked ? 'locked':''}"><div><strong>${s.role}${s.n ? ' ' + s.n : ''}</strong><p class="small" style="margin:3px 0 0;">${locked ? name : 'Disponível'}</p></div>${locked ? `<span class="chip ${myFilled ? 'gold' : 'gray'}">${myFilled ? 'Minha participação' : 'Vaga preenchida'}</span>` : `<button class="btn small" onclick="takeSlot('${e.id}', ${idx})">Colocar meu nome</button>`}</div>`;
+      }).join('');
+      return `<div class="card"><div class="between"><div><h2>${e.name}</h2><p class="small">Dia ${e.day} · ${e.time} · ${e.location}</p></div><span class="chip ${e.color === 'gold' ? 'gold' : e.color === 'purple' ? 'purple' : 'blue'}">${e.type}</span></div>${slots}</div>`;
+    }
+
+    function takeSlot(eventId, slotIndex) {
+      const e = events.find(ev => ev.id === eventId);
+      const slot = e.slots[slotIndex];
+      if (state.mySlots.some(ms => ms.eventId === eventId)) {
+        openModal('Você já se colocou disponível nesta data', 'Para alterar sua participação, fale com a coordenação do ministério.');
+        return;
+      }
+      state.mySlots.push({ eventId, slotIndex, eventName:e.name, day:e.day, time:e.time, role: slot.role });
+      localStorage.setItem('fotoMdcSlots', JSON.stringify(state.mySlots));
+      renderScheduleEvents();
+      openModal('Nome adicionado com sucesso', `Você se colocou disponível para servir como ${slot.role} nesta data.`);
+    }
+
+    function confirmPresence() { openModal('Presença confirmada', 'Obrigado por confirmar. Que Deus abençoe seu serviço!'); }
+
+    function openModal(title, text) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalText').textContent = text;
+      document.getElementById('modalBackdrop').classList.add('active');
+    }
+    function closeModal(event) {
+      if (event && event.target.id !== 'modalBackdrop') return;
+      document.getElementById('modalBackdrop').classList.remove('active');
+    }
+
+    function startRegistration() { state.regStep = 1; showScreen('register'); }
+    function nextStep() {
+      if (state.regStep < 5) { state.regStep++; renderRegister(); window.scrollTo(0,0); }
+      else { openModal('Cadastro enviado com sucesso', 'Que alegria caminhar com você no Ministério de Fotografia.'); showScreen('profile'); }
+    }
+    function prevStep() {
+      if (state.regStep > 1) { state.regStep--; renderRegister(); window.scrollTo(0,0); }
+      else showScreen('profile');
+    }
+
+    function renderRegister() {
+      const step = state.regStep;
+      const pct = step * 20;
+      document.getElementById('stepLabel').textContent = `Etapa ${step} de 5`;
+      document.getElementById('stepPct').textContent = `${pct}% concluído`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+      document.getElementById('backBtn').textContent = step === 1 ? 'Cancelar' : 'Voltar';
+      document.getElementById('nextBtn').textContent = step === 5 ? 'Finalizar cadastro' : 'Continuar';
+
+      const steps = {
+        1: `<h1>Informações principais</h1><p>Queremos conhecer você melhor para caminharmos juntos.</p><div class="card"><div class="field"><label>Foto de perfil</label><button class="option" style="width:100%; justify-content:center;"><span>📷</span> Upload da foto</button></div><div class="field"><label>Nome completo</label><input class="input" placeholder="Como no seu documento"></div><div class="field"><label>Nome que prefere ser chamado</label><input class="input" placeholder="Ex: Gabi, Leo, Chris"></div><div class="field"><label>E-mail</label><input class="input" placeholder="seu@email.com"></div><div class="field"><label>WhatsApp</label><input class="input" placeholder="(00) 00000-0000"></div></div><div class="card"><p class="small" style="margin:0;">🔒 Suas informações serão usadas apenas para organizar as escalas e comunicação interna do ministério.</p></div>`,
+        2: `<h1>Como você serve?</h1><p>Marque a forma que mais combina com você hoje.</p><div class="card"><label class="small" style="font-weight:900;">Função no ministério</label><div class="option-grid" style="margin-top:10px;">${optionBtns(['Fotógrafo','Editor','Fotógrafo e Editor','Apoio','Em treinamento','Coordenação'], 'Fotógrafo')}</div><label class="small" style="font-weight:900; display:block; margin-top:18px;">Status atual</label><div class="pill-row" style="margin-top:10px;">${pills(['Novo','Ativo','Pausado','Em treinamento'], 'Novo')}</div><label class="small" style="font-weight:900; display:block; margin-top:18px;">Disponibilidade atual</label><div class="grid-2" style="margin-top:10px;"><button class="option active">Sim</button><button class="option">Não</button></div></div>`,
+        3: `<h1>Nível técnico</h1><p>Isso nos ajuda a organizar melhor as escalas e treinamentos.</p><div class="card"><label class="small" style="font-weight:900;">Nível na fotografia</label><div style="display:grid; gap:10px; margin-top:10px;">${stackOptions(['Iniciante','Intermediário','Avançado'], 'Intermediário')}</div><label class="small" style="font-weight:900; display:block; margin-top:18px;">Nível na edição</label><div class="pill-row" style="margin-top:10px;">${pills(['Iniciante','Intermediário','Avançado','Ainda não edita'], 'Intermediário')}</div><label class="small" style="font-weight:900; display:block; margin-top:18px;">Já fotografou cultos ou eventos?</label><div class="grid-3" style="margin-top:10px;"><button class="option">Sim</button><button class="option">Não</button><button class="option active">Poucas vezes</button></div></div>`,
+        4: `<h1>Equipamentos</h1><p>Compartilhe quais equipamentos você possui, se tiver.</p><div class="card"><label class="small" style="font-weight:900;">Você possui câmera própria?</label><div class="grid-2" style="margin-top:10px;"><button class="option active">✅ Sim, possuo</button><button class="option">✕ Não possuo</button></div><div class="field" style="margin-top:18px;"><label>Quais lentes você tem disponível?</label><div class="pill-row">${pills(['18-55mm (Kit)','50mm Prime','70-200mm','35mm','85mm','Wide Angle'], '50mm Prime')}</div></div><label class="small" style="font-weight:900;">Tem computador para edição?</label><button class="option active" style="width:100%; margin:10px 0 18px;">💻 Notebook ou Desktop</button><div class="field"><label>Outros equipamentos e acessórios</label><textarea placeholder="Ex: flash, tripé, baterias extras, cartões, leitor de cartão..."></textarea></div></div>`,
+        5: `<h1>Quase lá...</h1><p>Selecione os dias em que você se sente chamado a servir com seus dons.</p><div class="card"><h2>Disponibilidade</h2><div class="option-grid">${optionBtns(['Domingo 09h','Domingo 17h','Domingo 19h30','Segunda 19h30','Quarta 19h30','Eventos especiais','Encontros mensais','Treinamentos'], 'Domingo 09h')}</div><div class="field" style="margin-top:18px;"><label>Observações sobre disponibilidade</label><textarea placeholder="Ex: consigo servir melhor aos domingos pela manhã."></textarea></div></div><div class="card"><h2>Desejo de aprender</h2><div class="pill-row">${pills(['Composição','Iluminação','Edição','Olhar ministerial','Equipamento','Postura no culto','Cobertura de eventos'], 'Composição')}</div></div><div class="card"><label class="row" style="align-items:flex-start;"><input type="checkbox" style="margin-top:4px; accent-color: var(--orange);"><span class="small muted">Declaro estar ciente das diretrizes do ministério e comprometo-me a zelar pela excelência, respeito e propósito do serviço.</span></label></div>`
+      };
+      document.getElementById('registerContent').innerHTML = steps[step];
+      bindSelectable();
+    }
+
+    function optionBtns(items, active) {
+      return items.map(i => `<button class="option ${i === active ? 'active':''}"><span>${iconFor(i)}</span>${i}</button>`).join('');
+    }
+    function stackOptions(items, active) {
+      return items.map(i => `<button class="option ${i === active ? 'active':''}" style="width:100%;"><span>${iconFor(i)}</span>${i}</button>`).join('');
+    }
+    function pills(items, active) {
+      return items.map(i => `<button class="pill ${i === active ? 'active':''}">${i}</button>`).join('');
+    }
+    function iconFor(text) {
+      if (text.includes('Foto')) return '📷';
+      if (text.includes('Editor')) return '✍️';
+      if (text.includes('Apoio')) return '🤝';
+      if (text.includes('Trein')) return '🎓';
+      if (text.includes('Coord')) return '✣';
+      if (text.includes('Inic')) return '🔹';
+      if (text.includes('Inter')) return '🔥';
+      if (text.includes('Avan')) return '✦';
+      if (text.includes('Domingo')) return '☀️';
+      return '•';
+    }
+    function bindSelectable() {
+      document.querySelectorAll('#screen-register .option, #screen-register .pill').forEach(el => {
+        el.onclick = () => el.classList.toggle('active');
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
